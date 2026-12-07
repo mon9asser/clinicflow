@@ -1,0 +1,113 @@
+users
+----------------
+id
+name
+email
+password
+role
+is_active
+created_at
+
+
+doctors
+----------------
+id
+user_id
+specialty
+consultation_fee
+
+
+patients
+-----------------
+id
+file_number
+full_name
+phone
+date_of_birth
+gender
+allergies
+created_at
+
+
+appointments
+------------------
+id
+patient_id
+doctor_id
+scheduled_at
+duration_minutes
+status ( SCHEDULED, CHECKED_IN, IN_PROGRESS, COMPLETED, 	CLOSED, CANCELLED, NO_SHOW )
+reason
+created_by
+
+
+consultations
+--------------------
+id
+appointment_id
+chief_complaint
+blood_pressure
+heart_rate
+temperature
+weight_kg
+diagnosis
+notes
+created_at
+
+
+prescriptions
+--------------------
+id
+consultation_id
+issued_at
+
+
+
+prescription_items
+---------------------
+id
+prescription_id
+medication_name
+dosage
+frequency
+duration
+instructions
+
+
+
+invoices
+---------------------
+id
+invoice_number
+patient_id
+consultation_id
+total
+status
+issued_at
+
+
+
+payments
+----------------------
+id
+invoice_id
+amount
+method
+received_by
+paid_at
+
+
+ 
+
+users         1 ── 0..1  doctors
+patients      1 ── N     appointments
+doctors       1 ── N     appointments
+appointments  1 ── 0..1  consultations
+consultations 1 ── N     prescriptions
+prescriptions 1 ── N     prescription_items
+consultations 1 ── 0..1  invoices
+patients      1 ── N     invoices
+invoices      1 ── N     payments
+
+
+
